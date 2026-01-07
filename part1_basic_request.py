@@ -10,18 +10,39 @@ We'll use JSONPlaceholder - a free fake API for testing.
 
 import requests
 
+# Exercise 1 
 # Step 1: Define the API URL
-url = "https://jsonplaceholder.typicode.com/posts/1"
-
+url = "https://jsonplaceholder.typicode.com/posts/5"
 # Step 2: Make a GET request
 response = requests.get(url)
-
 # Step 3: Print the response
 print("=== Basic API Request ===\n")
 print(f"URL: {url}")
 print(f"Status Code: {response.status_code}")
 print(f"\nResponse Data:")
 print(response.json())
+
+# Exerxise 2 
+fetch_user = "https://jsonplaceholder.typicode.com/users"
+#Fetching user data
+print(f"URL: {fetch_user}")
+print(f"Status Code: {response.status_code}")
+print(f"\nResponse User Data:")
+print(response.json())
+
+
+#Exercise 3 :
+post = "https://jsonplaceholder.typicode.com/posts/101"
+response = requests.get(post)
+print(f"URL: {post}")
+#fetching post that not exists
+if response.ok: 
+    print(f"Status Code: {response.status_code}")
+    print(f"\nPost Data:")
+    print(response.json())
+else :
+    print(f"Data is not present please entered correct no")
+
 
 
 # --- EXERCISES ---

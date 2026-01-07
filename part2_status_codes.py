@@ -32,10 +32,26 @@ print(f"URL: {url_invalid}")
 print(f"Status Code: {response_404.status_code}")
 print(f"Found? {response_404.status_code == 200}")
 
+print("data of post 1 comments ")
+
+com = "https://jsonplaceholder.typicode.com/posts/1/comments"
+response = requests.get(com)
+
+print(f"URL: {com}")
+print(f"Status Code: {response.status_code}")
+
+# Convert response to Python dictionary
+data = response.json()
+
+if response.status_code == 200:
+    print(data)
+else:
+    print("Resource not found!")
+
 
 # Example 3: Parsing JSON Data
 print("\n--- Example 3: Parsing JSON ---")
-url = "https://jsonplaceholder.typicode.com/users/1"
+url = "https://jsonplaceholder.typicode.com/users/5"
 response = requests.get(url)
 
 # Convert response to Python dictionary
@@ -45,6 +61,7 @@ data = response.json()
 print(f"Full Name: {data['name']}")
 print(f"Username: {data['username']}")
 print(f"Email: {data['email']}")
+print(f"Phone: {data['phone']}")
 print(f"City: {data['address']['city']}")
 print(f"Company: {data['company']['name']}")
 
